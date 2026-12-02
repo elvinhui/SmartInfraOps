@@ -350,8 +350,11 @@ def push_to_medium(canonical_url: str, title: str, polished_markdown: str = "", 
                         // are absent on a rate-limited render. The downstream input-finding
                         // and button-finding loops have their own retries and re-navigation
                         // logic to recover from a buttonless/inputless render.
-                        var hasAnyButton = document.querySelectorAll('button').length > 0;
-                        var ready = hasStylesheets && isStyled && (hasInput || hasAnyButton);
+                        // Accept a styled page with stylesheets as ready even if buttons/inputs
+                        // are absent on a rate-limited render. The downstream input-finding
+                        // and button-finding loops have their own retries and re-navigation
+                        // logic to recover from a buttonless/inputless render.
+                        var ready = hasStylesheets && isStyled;
                         return {
                             ready: ready,
                             sheets: document.styleSheets.length,
