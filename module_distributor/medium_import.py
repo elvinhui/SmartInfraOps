@@ -366,7 +366,11 @@ def push_to_medium(canonical_url: str, title: str, polished_markdown: str = "", 
                         // styling. A styled page with zero buttons and no input is a
                         // degraded/rate-limited render and must be retried rather than
                         // treated as ready (otherwise the input-finding loop below fails).
-                        var ready = hasStylesheets && isStyled && (hasInput || hasAnyButton);
+                        // Require an actual usable input. A styled page with only a button
+                        // (no URL input) is a degraded/rate-limited render; the input-finding
+                        // loop below cannot recover from it, so treat it as not-ready and
+                        // let the re-navigation/refresh logic retry.
+                        var ready = hasStylesheets && isStyled && hasInput;
                         return {
                             ready: ready,
                             sheets: document.styleSheets.length,
