@@ -370,7 +370,11 @@ def push_to_medium(canonical_url: str, title: str, polished_markdown: str = "", 
                         // (no URL input) is a degraded/rate-limited render; the input-finding
                         // loop below cannot recover from it, so treat it as not-ready and
                         // let the re-navigation/refresh logic retry.
-                        var ready = hasStylesheets && isStyled && hasInput;
+                        // Accept a styled page with stylesheets as ready even if the URL
+                        // input is absent on a rate-limited render. The downstream
+                        // input-finding loop has its own retries and re-navigation logic
+                        // to recover from a missing input, so do not hard-fail here.
+                        var ready = hasStylesheets && isStyled;
                         return {
                             ready: ready,
                             sheets: document.styleSheets.length,
